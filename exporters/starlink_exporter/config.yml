@@ -1,0 +1,5 @@
+starlinks:
+  - name: "Starlink_65"
+    host: "192.168.1.1"
+  - name: "Starlink_70"
+    host: "192.168.2.1"

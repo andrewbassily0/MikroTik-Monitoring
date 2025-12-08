@@ -1,0 +1,126 @@
+{
+  "id": null,
+  "uid": "mikrotik-all",
+  "title": "All Mikrotik Overview",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "1m",
+  "tags": [
+    "mikrotik",
+    "overview"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "router",
+        "type": "query",
+        "datasource": "Prometheus",
+        "query": "label_values(routeros_cpu_total, router)",
+        "multi": true,
+        "includeAll": true,
+        "label": "Routers"
+      },
+      {
+        "name": "interface",
+        "type": "query",
+        "datasource": "Prometheus",
+        "refresh": 1,
+        "query": "label_values(routeros_interface_rx_bytes{router=\"$router\"}, name)",
+        "includeAll": true,
+        "multi": true,
+        "label": "Interface"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "CPU by Router",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_cpu_total{router=~\"$router\"}",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Starlink Latency",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "avg(starlink_ping_latency_ms) by (router)",
+          "legendFormat": "{{router}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Interface Throughput",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(rate(routeros_interface_tx_bytes{router=~\"$router\",name=~\"$interface\"}[5m])) by (router, name)",
+          "legendFormat": "{{router}} {{name}} TX"
+        },
+        {
+          "expr": "sum(rate(routeros_interface_rx_bytes{router=~\"$router\",name=~\"$interface\"}[5m])) by (router, name)",
+          "legendFormat": "{{router}} {{name}} RX"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Hotspot Users",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(routeros_hotspot_active_users{router=~\"$router\"}) by (router)",
+          "legendFormat": "{{router}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "PPPoE Sessions",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(routeros_pppoe_active{router=~\"$router\"}) by (router)",
+          "legendFormat": "{{router}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ]
+}

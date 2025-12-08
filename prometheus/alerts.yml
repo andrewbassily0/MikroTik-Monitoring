@@ -1,0 +1,40 @@
+groups:
+  - name: mikrotik-alerts
+    rules:
+      - alert: MikrotikCPUHigh
+        expr: routeros_cpu_total > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mikrotik high CPU on {{ $labels.instance }}"
+          description: "CPU utilization has been above 80% for more than 5 minutes."
+
+      - alert: MikrotikInterfaceDown
+        expr: routeros_interface_running == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Interface down on {{ $labels.instance }} ({{ $labels.name }})"
+          description: "Interface {{ $labels.name }} reported down state for longer than 3 minutes."
+
+  - name: starlink-alerts
+    rules:
+      - alert: StarlinkOffline
+        expr: starlink_dish_state == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Starlink terminal offline ({{ $labels.name }})"
+          description: "Exporter has reported the dish offline for more than two minutes."
+
+      - alert: HighBlackboxLatency
+        expr: avg_over_time(probe_duration_seconds{job="blackbox_ping"}[5m]) > 0.250
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High ICMP latency for {{ $labels.instance }}"
+          description: "Blackbox ICMP latency is higher than 250ms for at least 5 minutes."

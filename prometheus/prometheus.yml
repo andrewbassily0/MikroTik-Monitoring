@@ -1,0 +1,60 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: "mikrotik"
+    metrics_path: /metrics
+    scheme: http
+    static_configs:
+      - targets:
+          - mikrotik-exporter:9436
+
+  - job_name: "node"
+    static_configs:
+      - targets:
+          - node-exporter:9100
+
+  - job_name: "blackbox_ping"
+    metrics_path: /probe
+    params:
+      module: [icmp]
+    static_configs:
+      - targets:
+          - 8.8.8.8
+          - starlink.com
+          - 10.0.0.1
+          - 10.0.0.2
+          - 10.147.20.65
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # Starlink exporters temporarily disabled; remove jobs
+
+  - job_name: "cadvisor"
+    static_configs:
+      - targets:
+          - cadvisor:8080
+
+remote_write:
+  - url: "http://telegraf:1234/receive"
+    queue_config:
+      capacity: 10000
+      max_shards: 5
+      min_shards: 1
+      max_samples_per_send: 5000
+      batch_send_deadline: 5s
+      min_backoff: 30ms
+      max_backoff: 100ms
+
+
+
+

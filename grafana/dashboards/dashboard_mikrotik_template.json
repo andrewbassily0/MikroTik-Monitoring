@@ -1,0 +1,200 @@
+{
+  "id": null,
+  "uid": "mikrotik-template",
+  "title": "Mikrotik Router Template",
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "30s",
+  "tags": [
+    "mikrotik",
+    "template"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "router",
+        "type": "query",
+        "datasource": "Prometheus",
+        "refresh": 1,
+        "query": "label_values(routeros_cpu_total, router)",
+        "includeAll": false,
+        "multi": false,
+        "label": "Router",
+        "current": {}
+      },
+      {
+        "name": "interface",
+        "type": "query",
+        "datasource": "Prometheus",
+        "refresh": 1,
+        "query": "label_values(routeros_interface_rx_bytes{instance=\"$router\"}, name)",
+        "includeAll": true,
+        "multi": true,
+        "label": "Interface",
+        "current": {}
+      },
+      {
+        "name": "starlink",
+        "type": "query",
+        "datasource": "Prometheus",
+        "refresh": 1,
+        "query": "label_values(starlink_ping_latency_ms, name)",
+        "includeAll": true,
+        "multi": true,
+        "label": "Starlink Dish",
+        "current": {}
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "CPU Utilization",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_cpu_total{router=\"$router\"}",
+          "legendFormat": "CPU"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Uptime",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_system_uptime_seconds{router=\"$router\"}"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Interface Traffic",
+      "datasource": "Prometheus",
+      "repeat": "interface",
+      "repeatDirection": "h",
+      "targets": [
+        {
+          "expr": "sum(rate(routeros_interface_rx_bytes{router=\"$router\",name=~\"$interface\"}[5m])) by (name)",
+          "legendFormat": "{{name}} RX"
+        },
+        {
+          "expr": "sum(rate(routeros_interface_tx_bytes{router=\"$router\",name=~\"$interface\"}[5m])) by (name)",
+          "legendFormat": "{{name}} TX"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 16,
+        "h": 8
+      }
+    },
+    {
+      "type": "stat",
+      "title": "PPPoE Active Sessions",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_pppoe_active{router=\"$router\"}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 4,
+        "h": 6
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Hotspot Users",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_hotspot_active_users{router=\"$router\"}"
+        }
+      ],
+      "gridPos": {
+        "x": 4,
+        "y": 15,
+        "w": 4,
+        "h": 6
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Starlink Ping Latency",
+      "datasource": "Prometheus",
+      "repeat": "starlink",
+      "targets": [
+        {
+          "expr": "avg_over_time(starlink_ping_latency_ms{name=~\"$starlink\"}[5m])",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 15,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Neighbor Loss Alerts",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "routeros_neighbor_count{router=\"$router\"}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 8,
+        "h": 6
+      },
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "color": "red",
+            "value": 0
+          },
+          {
+            "color": "orange",
+            "value": 1
+          },
+          {
+            "color": "green",
+            "value": 5
+          }
+        ]
+      }
+    }
+  ]
+}

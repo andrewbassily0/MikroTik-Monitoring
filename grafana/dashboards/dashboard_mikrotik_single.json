@@ -1,0 +1,187 @@
+{
+    "uid": "mikrotik-single",
+    "title": "Single Mikrotik Router",
+    "schemaVersion": 38,
+    "version": 1,
+    "refresh": "30s",
+    "tags": [
+        "mikrotik",
+        "detail"
+    ],
+    "templating": {
+        "list": [
+            {
+                "name": "router",
+                "type": "query",
+                "datasource": "Prometheus",
+                "query": "label_values(routeros_cpu_total, router)",
+                "multi": false,
+                "includeAll": false,
+                "label": "Router"
+            },
+            {
+                "name": "interface",
+                "type": "query",
+                "datasource": "Prometheus",
+                "refresh": 1,
+                "query": "label_values(routeros_interface_rx_bytes{router=\"$router\"}, name)",
+                "includeAll": true,
+                "multi": true,
+                "label": "Interface"
+            }
+        ]
+    },
+    "panels": [
+        {
+            "type": "timeseries",
+            "title": "Interface Traffic (Ethernet)",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "rate(routeros_interface_rx_bytes{router=\"$router\", name=~\"$interface\"}[5m])",
+                    "legendFormat": "{{name}} RX"
+                },
+                {
+                    "expr": "rate(routeros_interface_tx_bytes{router=\"$router\", name=~\"$interface\"}[5m])",
+                    "legendFormat": "{{name}} TX"
+                }
+            ],
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "w": 16,
+                "h": 8
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Link Status",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_interface_running{router=\"$router\", name=~\"$interface\"}",
+                    "legendFormat": "{{name}}"
+                }
+            ],
+            "fieldConfig": {
+                "defaults": {
+                    "mappings": [
+                        {
+                            "type": "value",
+                            "options": {
+                                "0": {
+                                    "text": "DOWN",
+                                    "color": "red"
+                                },
+                                "1": {
+                                    "text": "UP",
+                                    "color": "green"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "gridPos": {
+                "x": 16,
+                "y": 0,
+                "w": 8,
+                "h": 8
+            }
+        },
+        {
+            "type": "gauge",
+            "title": "CPU Load",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_cpu_total{router=\"$router\"}",
+                    "legendFormat": "CPU"
+                }
+            ],
+            "gridPos": {
+                "x": 0,
+                "y": 8,
+                "w": 8,
+                "h": 6
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Uptime",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_system_uptime_seconds{router=\"$router\"}"
+                }
+            ],
+            "gridPos": {
+                "x": 8,
+                "y": 8,
+                "w": 8,
+                "h": 6
+            }
+        },
+        {
+            "type": "stat",
+            "title": "PPPoE Active",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_pppoe_active{router=\"$router\"}"
+                }
+            ],
+            "gridPos": {
+                "x": 16,
+                "y": 8,
+                "w": 8,
+                "h": 6
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Hotspot Active",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_hotspot_active_users{router=\"$router\"}"
+                }
+            ],
+            "gridPos": {
+                "x": 0,
+                "y": 14,
+                "w": 8,
+                "h": 6
+            }
+        },
+        {
+            "type": "stat",
+            "title": "Neighbors",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "routeros_neighbor_count{router=\"$router\"}"
+                }
+            ],
+            "gridPos": {
+                "x": 8,
+                "y": 14,
+                "w": 8,
+                "h": 6
+            },
+            "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                    {
+                        "color": "red",
+                        "value": 0
+                    },
+                    {
+                        "color": "green",
+                        "value": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+  "uid": "mikrotik-root",
+  "title": "Monitoring Home",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5m",
+  "panels": [
+    {
+      "type": "text",
+      "title": "Navigation",
+      "options": {
+        "mode": "markdown",
+        "content": "### Mikrotik Dashboards\\n- [Dashboard mikrotik_00](/d/mikrotik-00)\\n- [Dashboard mikrotik_57](/d/mikrotik-57)\\n- [Dashboard mikrotik_58](/d/mikrotik-58)\\n- [Dashboard mikrotik_59](/d/mikrotik-59)\\n- [Dashboard mikrotik_65](/d/mikrotik-65)\\n- [Dashboard mikrotik_70](/d/mikrotik-70)\\n- [All Mikrotik Dashboard](/d/mikrotik-all)\\n- [Template Dashboard](/d/mikrotik-template)"
+      },
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 10}
+    },
+    {
+      "type": "stat",
+      "title": "Reachability",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "count(probe_success{job=\"blackbox_ping\"})"
+        }
+      ],
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 5}
+    },
+    {
+      "type": "timeseries",
+      "title": "Starlink Health",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "starlink_dish_state",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "gridPos": {"x": 12, "y": 5, "w": 12, "h": 5}
+    }
+  ]
+}

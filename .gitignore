@@ -1,0 +1,45 @@
+# Docker volumes and data
+prometheus_data/
+grafana_data/
+influxdb_data/
+influxdb_config/
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+*~
+.*.swp
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Grafana provisioning (optional - uncomment if you want to exclude)
+# grafana_data/
+
+# Notes - uncomment if you have personal notes
+# notes.txt
+# TODO.md
