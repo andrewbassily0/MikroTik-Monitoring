@@ -372,6 +372,53 @@ Defined in `prometheus/alerts.yml`:
 
 ## 🌐 Network Architecture
 
+### Network Topology
+
+The monitoring system tracks the following MikroTik devices organized by their network topology:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    MikroTik Network Topology                     │
+└─────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  Site Pairs (Connected Sites)                                    │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  • R65 (10.0.0.2) ←──────→ R70 (10.0.0.1)                       │
+│    [mikrotik_R65]           [mikrotik_R70]                      │
+│                                                                  │
+│  • Router 57 (192.168.66.1) ←──────→ Router 62 (192.168.194.62) │
+│    [mikrotik_57]                      [mikrotik_62]             │
+│                                                                  │
+│  • Router 63 (192.168.194.63) ←────→ Router 64 (192.168.64.1)   │
+│    [mikrotik_63]                      [mikrotik_64]             │
+│                                                                  │
+│  • Router 58 (192.168.194.58) ←────→ Router 59 (192.168.77.1)   │
+│    [mikrotik_58]                      [mikrotik_59]             │
+│                                                                  │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  Standalone Sites                                                │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  • Router 00 (192.168.194.196) - [mikrotik_00]                  │
+│    ZeroTier IP - Main monitoring endpoint                       │
+│                                                                  │
+│  • Router 70 (10.0.70.1) - [mikrotik_70]                        │
+│    Currently offline/unreachable                                │
+│                                                                  │
+│  • Router 00967772245000 (192.168.194.250)                      │
+│    [mikrotik_00967772245000] - Location TBD                     │
+│                                                                  │
+└──────────────────────────────────────────────────────────────────┘
+
+Total Devices: 11 MikroTik Routers
+Active: 9 devices returning metrics
+Offline: 1 device (mikrotik_70)
+```
+
 ### Docker Networks
 
 **monitoring** (bridge network):

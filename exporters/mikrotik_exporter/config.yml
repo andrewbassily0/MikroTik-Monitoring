@@ -1,36 +1,66 @@
 devices:
   - name: mikrotik_00
-    address: 192.168.194.196
+    address: 192.168.194.196   
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_R65
-    address: 10.0.0.2
+    address: 10.0.0.2          
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_R70
-    address: 10.0.0.1
+    address: 10.0.0.1          
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_70
-    address: 10.0.70.1
+    address: 10.0.70.1        
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_00967772245000
-    address: 192.168.194.250
+    address: 192.168.194.250   
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_62
     address: 192.168.194.62
     port: 8728
     username: prometheus
     password: prometheus
+
   - name: mikrotik_57
     address: 192.168.66.1
+    port: 8728
+    username: prometheus
+    password: prometheus
+
+  - name: mikrotik_63
+    address: 192.168.194.63
+    port: 8728
+    username: prometheus
+    password: prometheus
+
+  - name: mikrotik_64
+    address: 192.168.64.1
+    port: 8728
+    username: prometheus
+    password: prometheus
+
+  - name: mikrotik_58
+    address: 192.168.194.58
+    port: 8728
+    username: prometheus
+    password: prometheus
+
+  - name: mikrotik_59
+    address: 192.168.77.1
     port: 8728
     username: prometheus
     password: prometheus
