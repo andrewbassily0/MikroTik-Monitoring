@@ -43,6 +43,8 @@ services:
     build: ./exporters/custom_mikrotik
     container_name: mikrotik-exporter
     restart: unless-stopped
+    env_file:
+      - ./exporters/mikrotik_exporter/.env
     volumes:
       - ./exporters/mikrotik_exporter/config.yml:/etc/mikrotik/config.yml:ro
     ports:

@@ -8,6 +8,9 @@ influxdb_config/
 .env
 docker-compose.override.yml
 
+# MikroTik credentials
+exporters/mikrotik_exporter/.env
+
 # Logs
 *.log
 

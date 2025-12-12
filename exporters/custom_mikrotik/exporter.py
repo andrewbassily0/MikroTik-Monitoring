@@ -80,7 +80,20 @@ import yaml
 
 def load_config(config_file):
     with open(config_file, 'r') as f:
-        return yaml.safe_load(f)
+        config_content = f.read()
+    
+    # Substitute environment variables in the config
+    # Replace ${VAR_NAME} with the actual environment variable value
+    import re
+    
+    def replace_env_var(match):
+        var_name = match.group(1)
+        return os.getenv(var_name, match.group(0))  # Return original if not found
+    
+    # Match ${VAR} pattern
+    config_content = re.sub(r'\$\{([A-Z_][A-Z0-9_]*)\}', replace_env_var, config_content)
+    
+    return yaml.safe_load(config_content)
 
 def collect():
     config = load_config('/etc/mikrotik/config.yml')
